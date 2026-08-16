@@ -16,5 +16,4 @@ public class SpringFirstProjectApplication {
 		return "hello manisha";
 	}
 	
-	
 }
