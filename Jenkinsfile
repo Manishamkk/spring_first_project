@@ -39,7 +39,7 @@ stage('Docker Run') {
         sh '''
             docker stop spring-first-project || true
             docker rm spring-first-project || true
-            docker run -d -p 8080:8080 --name spring-first-project spring-first-project:latest
+            docker run -d -p 8084:8080 --name spring-first-project spring-first-project:latest
         '''
 
         echo 'Docker Container started successfully!'
