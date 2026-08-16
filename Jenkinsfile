@@ -5,7 +5,7 @@ pipeline {
     tools {
         maven 'maven'
     }
-    
+
     stages {
 
         stage('Checkout') {
@@ -15,23 +15,21 @@ pipeline {
             }
         }
 
-    }
-      
-
-    stage('Build') {
+        stage('Build') {
             steps {
                 echo 'Building Spring Boot First Application...'
                 sh 'mvn clean package -DskipTests'
             }
         }
+    }
 
     post {
         success {
-            echo 'Build and deployment successful!'
+            echo 'Build successful!'
         }
 
         failure {
-            echo 'Build or deployment failed!'
+            echo 'Build failed!'
         }
     }
 }
