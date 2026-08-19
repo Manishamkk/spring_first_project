@@ -8,6 +8,7 @@ pipeline {
 
     environment {
         GIT_TAG = "v1.0.${BUILD_NUMBER}"
+        IMAGE_NAME = "spring-first-project"
     }
 
     stages {
@@ -52,14 +53,14 @@ pipeline {
                         git config user.name "Manisha Kadam"
                         git config user.email "your-email@gmail.com"
 
-                        # Remove local tag if it already exists
                         git tag -d "${GIT_TAG}" 2>/dev/null || true
 
-                        # Create annotated Git tag
-                        git tag -a "${GIT_TAG}" -m "Release ${GIT_TAG}"
+                        git tag -a "${GIT_TAG}" \
+                            -m "Release ${GIT_TAG}"
 
-                        # Push tag to GitHub
-                        git push https://${GIT_USERNAME}:${GIT_PASSWORD}@github.com/Manishamkk/spring_first_project.git "${GIT_TAG}"
+                        git push \
+                            https://${GIT_USERNAME}:${GIT_PASSWORD}@github.com/Manishamkk/spring_first_project.git \
+                            "${GIT_TAG}"
                     '''
                 }
 
@@ -70,20 +71,26 @@ pipeline {
         stage('Docker Build') {
             steps {
 
-                echo 'Building Docker Image...'
+                echo "Building Docker Image: ${IMAGE_NAME}:${GIT_TAG}"
 
                 sh '''
-                    docker build -t spring-first-project:latest .
+                    docker build \
+                        -t ${IMAGE_NAME}:${GIT_TAG} .
+
+                    docker tag \
+                        ${IMAGE_NAME}:${GIT_TAG} \
+                        ${IMAGE_NAME}:latest
                 '''
 
-                echo 'Docker Build stage successful!'
+                echo "Docker Image ${IMAGE_NAME}:${GIT_TAG} created successfully!"
+                echo "Docker Image ${IMAGE_NAME}:latest created successfully!"
             }
         }
 
         stage('Docker Run') {
             steps {
 
-                echo 'Starting Docker Container...'
+                echo "Starting Docker Container using ${IMAGE_NAME}:${GIT_TAG}"
 
                 sh '''
                     docker stop spring-first-project || true
@@ -93,7 +100,7 @@ pipeline {
                     docker run -d \
                         -p 8085:8082 \
                         --name spring-first-project \
-                        spring-first-project:latest
+                        ${IMAGE_NAME}:${GIT_TAG}
                 '''
 
                 echo 'Docker Container started successfully!'
@@ -104,12 +111,16 @@ pipeline {
     post {
 
         success {
-            echo 'Build successful!'
-            echo "Git Tag: ${GIT_TAG}"
+            echo '========================================'
+            echo 'Pipeline Successful!'
+            echo "Git Tag      : ${GIT_TAG}"
+            echo "Docker Image : ${IMAGE_NAME}:${GIT_TAG}"
+            echo "Latest Image : ${IMAGE_NAME}:latest"
+            echo '========================================'
         }
 
         failure {
-            echo 'Build failed!'
+            echo 'Pipeline Failed!'
         }
     }
 }
