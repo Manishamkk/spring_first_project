@@ -48,9 +48,6 @@ pipeline {
         success {
             echo '========================================'
             echo 'Pipeline Successful!'
-            echo "Git Tag      : ${GIT_TAG}"
-            echo "Docker Image : ${IMAGE_NAME}:${GIT_TAG}"
-            echo "Latest Image : ${IMAGE_NAME}:latest"
             echo '========================================'
         }
 
