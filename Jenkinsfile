@@ -43,19 +43,23 @@ pipeline {
         }
 
         
+
 stage('SonarQube Static Code Analysis') {
     steps {
         echo 'Starting SonarQube Static Code Analysis...'
+
         withSonarQubeEnv('SonarQube') {
             sh '''
-                ./mvnw sonar:sonar \
+                mvn clean verify sonar:sonar \
                 -Dsonar.projectKey=spring_first_project \
                 -Dsonar.projectName=spring_first_project
             '''
         }
-        echo 'SonarQube analysis completed!'
+
+        echo 'SonarQube analysis completed successfully!'
     }
-    }
+}
+
 }
 
     post {
