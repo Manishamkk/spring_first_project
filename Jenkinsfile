@@ -44,13 +44,15 @@ pipeline {
 
         
 
+
 stage('SonarQube Static Code Analysis') {
     steps {
         echo 'Starting SonarQube Static Code Analysis...'
 
         withSonarQubeEnv('SonarQube') {
             sh '''
-                mvn clean verify sonar:sonar \
+                mvn -B clean verify \
+                org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
                 -Dsonar.projectKey=spring_first_project \
                 -Dsonar.projectName=spring_first_project
             '''
@@ -59,6 +61,7 @@ stage('SonarQube Static Code Analysis') {
         echo 'SonarQube analysis completed successfully!'
     }
 }
+
 
 }
 
