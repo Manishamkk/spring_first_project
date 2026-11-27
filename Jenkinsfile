@@ -41,7 +41,22 @@ pipeline {
                 echo 'Junit Test completed successfully!'
             }
         }
+
+        
+stage('SonarQube Static Code Analysis') {
+    steps {
+        echo 'Starting SonarQube Static Code Analysis...'
+        withSonarQubeEnv('SonarQube') {
+            sh '''
+                ./mvnw sonar:sonar \
+                -Dsonar.projectKey=spring_first_project \
+                -Dsonar.projectName=spring_first_project
+            '''
+        }
+        echo 'SonarQube analysis completed!'
     }
+    }
+}
 
     post {
 
