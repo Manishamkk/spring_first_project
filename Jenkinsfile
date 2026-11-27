@@ -25,14 +25,25 @@ pipeline {
             }
         }
 
-        stage('Build') {
+        stage('Maven Compile') {
             steps {
 
                 echo 'Building Spring Boot First Application...'
 
-                sh 'mvn clean package -DskipTests'
+                sh 'mvn clean compile -DskipTests'
 
-                echo 'Build completed successfully!'
+                echo 'Maven Compile completed successfully!'
+            }
+        }
+
+            stage('Junit Test') {
+            steps {
+
+                echo 'Building Spring Boot First Application...'
+
+                sh 'mvn test'
+
+                echo 'Junit Test completed successfully!'
             }
         }
 
