@@ -5,14 +5,10 @@ pipeline {
     tools {
         maven 'maven'
     }
-<<<<<<< HEAD
 
-
-=======
-    
->>>>>>> aabb6006afa7e93b2cea536172f50c23bf99af49
     stages {
 
+        // 1. Checkout
         stage('Checkout') {
             steps {
                 echo 'Checking out code from GitHub...'
@@ -25,11 +21,8 @@ pipeline {
             }
         }
 
-<<<<<<< HEAD
-        stage('Build Package') {
-=======
+        // 2. Maven Compile
         stage('Maven Compile') {
->>>>>>> aabb6006afa7e93b2cea536172f50c23bf99af49
             steps {
                 echo 'Building Spring Boot application...'
 
@@ -37,45 +30,37 @@ pipeline {
 
                 echo 'Maven Compile completed successfully!'
             }
-<<<<<<< HEAD
-        }   
-=======
         }
 
-            stage('Junit Test') {
+        // 3. JUnit Test
+        stage('JUnit Test') {
             steps {
-
-                echo 'Building Spring Boot First Application...'
+                echo 'Running JUnit test cases...'
 
                 sh 'mvn test'
 
-                echo 'Junit Test completed successfully!'
+                echo 'JUnit Test completed successfully!'
             }
         }
 
-        
+        // 4. SonarQube Analysis
+        stage('SonarQube Static Code Analysis') {
+            steps {
+                echo 'Starting SonarQube analysis...'
 
+                withSonarQubeEnv('SonarQube') {
+                    sh '''
+                        mvn -B clean verify \
+                        org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+                        -Dsonar.projectKey=spring_first_project \
+                        -Dsonar.projectName=spring_first_project
+                    '''
+                }
 
-stage('SonarQube Static Code Analysis') {
-    steps {
-        echo 'Starting SonarQube Static Code Analysis...'
-
-        withSonarQubeEnv('SonarQube') {
-            sh '''
-                mvn -B clean verify \
-                org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
-                -Dsonar.projectKey=spring_first_project \
-                -Dsonar.projectName=spring_first_project
-            '''
+                echo 'SonarQube analysis completed successfully!'
+            }
         }
-
-        echo 'SonarQube analysis completed successfully!'
->>>>>>> aabb6006afa7e93b2cea536172f50c23bf99af49
     }
-}
-
-
-}
 
     post {
         success {
