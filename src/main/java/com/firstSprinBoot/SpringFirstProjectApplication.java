@@ -11,7 +11,7 @@ public class SpringFirstProjectApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(SpringFirstProjectApplication.class, args);
 	}
-	@GetMapping("/")
+	@GetMapping("/hii")
 	public String home() {
 		return "hello manisha";
 	}
